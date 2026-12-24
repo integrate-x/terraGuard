@@ -2,7 +2,7 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
 
 interface Summary {
   total_cells: number;
@@ -238,4 +238,5 @@ export default function App() {
     </div>
   );
 }
+
 
