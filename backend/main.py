@@ -22,7 +22,12 @@ async def lifespan(app: FastAPI):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         bundle = joblib.load(MODEL_PATH)
-    state["model"] = bundle["model"]
+    model = bundle["model"]
+    if hasattr(model, "named_steps"):
+        for step in model.named_steps.values():
+            if hasattr(step, "_fit_dtype") and not hasattr(step, "_fill_dtype"):
+                step._fill_dtype = step._fit_dtype
+    state["model"] = model
     state["features"] = bundle["features"]
     with open(GRID_PATH, "r", encoding="utf-8") as f:
         state["grid"] = json.load(f)
@@ -108,3 +113,5 @@ def predict(data: PredictionInput):
         "susceptibility_probability": round(prob, 4),
         "risk_level": risk_level,
     }
+
+

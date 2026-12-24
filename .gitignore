@@ -16,3 +16,8 @@ credentials.json
 Thumbs.db
 
 .venv/
+
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
